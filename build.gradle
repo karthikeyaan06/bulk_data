@@ -1,0 +1,81 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.5'
+}
+
+group = 'org.example'
+version = '1.0.0'
+description = 'Member Management API'
+
+application {
+    // 📢 FIX 1: Only define the correct Main class once.
+    // Based on your final working class name:
+    mainClass = 'org.example.Main'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(23)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // -----------------------------------------------------
+    // CORE SPRING BOOT STARTERS
+    // -----------------------------------------------------
+
+    // Required for REST controllers, Tomcat, and Web configuration
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Required for @Valid and validation annotations
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Required for @Entity, Persistence Context, and Transaction Management
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Required for the manual Repository implementation (EntityManager/DataSource)
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    // Required for Page and Pageable classes, as you are not using Spring Data JPA interfaces
+    implementation 'org.springframework.data:spring-data-commons'
+
+
+    // -----------------------------------------------------
+    // UTILITIES AND DRIVERS
+    // -----------------------------------------------------
+
+    // Lombok (Annotation Processing for @Data, etc.)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // H2 Database Driver (For local development/testing)
+    runtimeOnly 'com.h2database:h2'
+
+    // PostgreSQL Driver (Included as runtime for completeness, if you use it later)
+    runtimeOnly 'org.postgresql:postgresql'
+    // 📢 REQUIRED: Provides @Entity, EntityManager, and enables JPA auto-config
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // REQUIRED: Provides @Transactional functionality and manages the DataSource
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    // REQUIRED: Provides the Page/Pageable classes
+    implementation 'org.springframework.data:spring-data-commons'
+
+    // REQUIRED: Database driver (e.g., H2 for dev)
+    implementation 'com.h2database:h2'
+    // -----------------------------------------------------
+    // TESTING
+    // -----------------------------------------------------
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
